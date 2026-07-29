@@ -1,0 +1,1 @@
+# blue-stacks-autoclicker-for-HW
