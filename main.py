@@ -128,20 +128,20 @@ print("[INFO] Скрипт запущен. Нажмите  для настрой
 
 
 # --- ФУНКЦИИ ДЕЙСТВИЙ ---
-def add_jitter(x, y, max_offset=5):
+def add_jitter(x, y, max_offset=15):
     return x + random.randint(-max_offset, max_offset), y + random.randint(-max_offset, max_offset)
 
 
 def human_move_click(x, y, *,
                      base_duration=0.12,
                      duration_variance=0.04,
-                     pause_base=3.0,
+                     pause_base=2.5,
                      pause_variance=0.8,
                      button='left',
                      clicks=1,
                      micro_pause_range=(0.15, 0.5),
                      jitter_enabled=True,
-                     max_jitter=5):
+                     max_jitter=15):
     if jitter_enabled:
         x, y = add_jitter(x, y, max_jitter)
 
@@ -203,75 +203,351 @@ try:
             # click_button("podzemka")
             # time.sleep(5)
 
-             # первая комната
-            click_button("v_boy_start_1")
-            click_button("napast")
-            click_button("avtoboy")
+            #_________________________
+            # первый цикл
+            # ________________________
+
+            # первая комната
+            click_button("v_boy_start_1")  # центр зел
+            click_button("napast")          # центр зел.
+            click_button("avtoboy")           # центр смеш
             click_button("ok")
+            time.sleep(2)
 
             #вторая комната
-            click_button("v_boy_centr")
-            click_button("napast_prav")
+            click_button("v_boy_centr")    #прав общ
+            click_button("napast_prav")     #прав общ.
             click_button("avtoboy")
             click_button("ok")
+            time.sleep(2)
 
             # третья комната
-            click_button("v_boy_centr")
-            click_button("napast_prav")
+            click_button("v_boy_centr")   #прав. красн.
+            click_button("napast_prav")     #прав син
             click_button("avtoboy")
             click_button("ok")
+            time.sleep(2)
 
             # четвёртая комната
-            click_button("v_boy_centr")
-            click_button("napast")
+            click_button("v_boy_centr")      #центр красн
+            click_button("napast")            #центр красн
             click_button("avtoboy")
             click_button("ok")
+            time.sleep(2)
 
             # пятая комната
-            click_button("v_boy_end_1")
-            click_button("napast_prav")
+            click_button("v_boy_end_1")        # лев красн
+            click_button("napast_lev")            #лев син
             click_button("avtoboy")
             click_button("ok")
+            time.sleep(2)
 
             # точка сохранения 1
             click_button("tochka_sohran")
+            time.sleep(3)
             click_button("zabrat")
             time.sleep(5)
 
             # шестая комната
-            click_button("v_boy_start_2")
-            click_button("napast")
+            click_button("v_boy_start_2")       # центр зел
+            click_button("napast")                 # центр зел.
             click_button("avtoboy")
             click_button("ok")
+            time.sleep(2)
 
             # седьмая комната
-            click_button("v_boy_centr")
-            click_button("napast_prav")
+            click_button("v_boy_centr")           # прав общ
+            click_button("napast_prav")              # прав син
             click_button("avtoboy")
             click_button("ok")
+            time.sleep(2)
 
             # восьмая комната
-            click_button("v_boy_centr")
-            click_button("napast_prav")
+            click_button("v_boy_centr")       # прав син
+            click_button("napast_prav")         # прав син
             click_button("avtoboy")
             click_button("ok")
+            time.sleep(2)
 
             # девятая комната
-            click_button("v_boy_centr")
-            click_button("napast")
+            click_button("v_boy_centr")     #центр зел
+            click_button("napast")            #центр син
             click_button("avtoboy")
             click_button("ok")
+            time.sleep(2)
 
             # десятая комната
-            click_button("v_boy_centr")
-            click_button("napast_lev")
-            click_button("avtoboy")
+            click_button("v_boy_end_2")
+            click_button("napast_prav")        #прав общ
+            click_button("avtoboy")             #прав син
             click_button("ok")
+            time.sleep(2)
 
             # точка сохранения 2
             click_button("tochka_sohran_2")
+            time.sleep(3)
             click_button("zabrat")
             time.sleep(5)
+
+            #____________________________________________
+            #ВТОРОЙ ЦИКЛ
+            #_____________________________________________
+
+            # первая комната второй цикл
+            click_button("v_boy_start_1")  # центр зел
+            click_button("napast")  # центр зел.
+            click_button("avtoboy")  # центр смеш
+            click_button("ok")
+            time.sleep(2)
+
+            # вторая комната второй цикл
+            click_button("v_boy_centr")  # прав общ
+            click_button("napast_prav")  # прав общ.
+            click_button("avtoboy")
+            click_button("ok")
+            time.sleep(2)
+
+            # третья комната второй цикл
+            click_button("v_boy_centr")  # лев. красн.
+            click_button("napast_lev")  # лев син
+            click_button("avtoboy")
+            click_button("ok")
+            time.sleep(2)
+
+            # четвёртая комната второй цикл
+            click_button("v_boy_centr")  # центр красн
+            click_button("napast")  # центр красн
+            click_button("avtoboy")
+            click_button("ok")
+            time.sleep(2)
+
+            # пятая комната второй цикл
+            click_button("v_boy_end_1")  # прав красн
+            click_button("napast_prav")  # прав син
+            click_button("avtoboy")
+            click_button("ok")
+            time.sleep(2)
+
+            # точка сохранения 3
+            click_button("tochka_sohran")
+            time.sleep(3)
+            click_button("zabrat")
+            time.sleep(5)
+
+            # шестая комната второй цикл
+            click_button("v_boy_start_2")  # центр зел
+            click_button("napast")  # центр зел.
+            click_button("avtoboy")
+            click_button("ok")
+            time.sleep(2)
+
+            # седьмая комната второй цикл
+            click_button("v_boy_centr")  # прав общ
+            click_button("napast_prav")  # прав син
+            click_button("avtoboy")
+            click_button("ok")
+            time.sleep(2)
+
+            # восьмая комната второй цикл
+            click_button("v_boy_centr")  # прав син
+            click_button("napast_prav")  # прав син
+            click_button("avtoboy")
+            click_button("ok")
+            time.sleep(2)
+
+            # девятая комната второй цикл
+            click_button("v_boy_centr")  # центр зел
+            click_button("napast")  # центр син
+            click_button("avtoboy")
+            click_button("ok")
+            time.sleep(2)
+
+            # десятая комната второй цикл
+            click_button("v_boy_end_2")
+            click_button("napast_prav")  # прав общ
+            click_button("avtoboy")  # прав син
+            click_button("ok")
+            time.sleep(2)
+
+            # точка сохранения 4
+            click_button("tochka_sohran_2")
+            time.sleep(3)
+            click_button("zabrat")
+            time.sleep(5)
+
+            ########################################################
+            # _________________________
+            # третий цикл
+            # ________________________
+
+            # первая комната третий цикл
+            click_button("v_boy_start_1")  # центр зел
+            click_button("napast")  # центр зел.
+            click_button("avtoboy")  # центр смеш
+            click_button("ok")
+            time.sleep(2)
+
+            # вторая комната третий цикл
+            click_button("v_boy_centr")  # лев общ
+            click_button("napast_lev")  # лев общ.
+            click_button("avtoboy")
+            click_button("ok")
+            time.sleep(2)
+
+            # третья комната третий цикл
+            click_button("v_boy_centr")  # лев. красн.
+            click_button("napast_lev")  # лев син
+            click_button("avtoboy")
+            click_button("ok")
+            time.sleep(2)
+
+            # четвёртая комната третий цикл
+            click_button("v_boy_centr")  # центр красн
+            click_button("napast")  # центр красн
+            click_button("avtoboy")
+            click_button("ok")
+            time.sleep(2)
+
+            # пятая комната третий цикл
+            click_button("v_boy_end_1")  # лев красн
+            click_button("napast_lev")  # лев син
+            click_button("avtoboy")
+            click_button("ok")
+            time.sleep(2)
+
+            # точка сохранения 5
+            click_button("tochka_sohran")
+            time.sleep(3)
+            click_button("zabrat")
+            time.sleep(5)
+
+            # шестая комната третий цикл
+            click_button("v_boy_start_2")  # центр зел
+            click_button("napast")  # центр зел.
+            click_button("avtoboy")
+            click_button("ok")
+            time.sleep(2)
+
+            # седьмая комната третий цикл
+            click_button("v_boy_centr")  # лев общ
+            click_button("napast_lev")  # лев син
+            click_button("avtoboy")
+            click_button("ok")
+            time.sleep(2)
+
+            # восьмая комната третий цикл
+            click_button("v_boy_centr")  # прав син
+            click_button("napast_prav")  # прав син
+            click_button("avtoboy")
+            click_button("ok")
+            time.sleep(2)
+
+            # девятая комната третий цикл
+            click_button("v_boy_centr")  # центр зел
+            click_button("napast")  # центр син
+            click_button("avtoboy")
+            click_button("ok")
+            time.sleep(2)
+
+            # десятая комната третий цикл
+            click_button("v_boy_end_2")
+            click_button("napast_prav")  # прав общ
+            click_button("avtoboy")  # прав син
+            click_button("ok")
+            time.sleep(2)
+
+            # точка сохранения 6
+            click_button("tochka_sohran_2")
+            time.sleep(3)
+            click_button("zabrat")
+            time.sleep(5)
+
+            # ____________________________________________
+            # четвёртый ЦИКЛ
+            # _____________________________________________
+
+            # первая комната четвёртый цикл
+            click_button("v_boy_start_1")  # центр зел
+            click_button("napast")  # центр зел.
+            click_button("avtoboy")  # центр смеш
+            click_button("ok")
+            time.sleep(2)
+
+            # вторая комната четвёртый цикл
+            click_button("v_boy_centr")  # прав общ
+            click_button("napast_prav")  # прав общ.
+            click_button("avtoboy")
+            click_button("ok")
+            time.sleep(2)
+
+            # третья комната четвёртый цикл
+            click_button("v_boy_centr")  # лев. красн.
+            click_button("napast_lev")  # лев син
+            click_button("avtoboy")
+            click_button("ok")
+            time.sleep(2)
+
+            # четвёртая комната четвёртый цикл
+            click_button("v_boy_centr")  # центр красн
+            click_button("napast")  # центр красн
+            click_button("avtoboy")
+            click_button("ok")
+            time.sleep(2)
+
+            # пятая комната четвёртый цикл
+            click_button("v_boy_end_1")  # прав красн
+            click_button("napast_prav")  # прав син
+            click_button("avtoboy")
+            click_button("ok")
+            time.sleep(2)
+
+            # точка сохранения 7
+            click_button("tochka_sohran")
+            time.sleep(3)
+            click_button("zabrat")
+            time.sleep(5)
+
+            # шестая комната четвёртый цикл
+            click_button("v_boy_start_2")  # центр зел
+            click_button("napast")  # центр зел.
+            click_button("avtoboy")
+            click_button("ok")
+            time.sleep(2)
+
+            # седьмая комната четвёртый цикл
+            click_button("v_boy_centr")  # прав общ
+            click_button("napast_prav")  # прав син
+            click_button("avtoboy")
+            click_button("ok")
+            time.sleep(2)
+
+            # восьмая комната четвёртый цикл
+            click_button("v_boy_centr")  # лев син
+            click_button("napast_lev")  # лев син
+            click_button("avtoboy")
+            click_button("ok")
+            time.sleep(2)
+
+            # девятая комната четвёртый цикл
+            click_button("v_boy_centr")  # центр зел
+            click_button("napast")  # центр син
+            click_button("avtoboy")
+            click_button("ok")
+            time.sleep(2)
+
+            # десятая комната четвёртый цикл
+            click_button("v_boy_end_2")
+            click_button("napast_prav")  # прав общ
+            click_button("avtoboy")  # прав син
+            click_button("ok")
+            time.sleep(2)
+
+            # точка сохранения 8
+            click_button("tochka_sohran_2")
+            time.sleep(3)
+            click_button("zabrat")
+            time.sleep(5)
+
 
             pass
         else:
