@@ -9,12 +9,14 @@ pyautogui.FAILSAFE = True  # Стоп, если курсор в (0,0)
 pyautogui.PAUSE = 0.1  # Пауза после каждого действия
 stop_requested = False
 
-# Твои размеры окна BlueStacks (для проверки границ)
+
+# Размеры окна BlueStacks (для проверки границ)
 # Если окно может менять размер — лучше не полагаться на это жёстко, но для валидации полезно
-BS_WIDTH = 787
-BS_HEIGHT = 659
-BS_X_OFFSET = 1919  # Левый край окна BlueStacks на экране
-BS_Y_OFFSET = 0  # Верхний край окна BlueStacks на экране
+
+BS_WIDTH = 787      # Левый--Нижний край окна BlueStacks на экране
+BS_HEIGHT = 659     #_____________________________________
+BS_X_OFFSET = 1919  # Правый--Верхний край окна BlueStacks на экране
+BS_Y_OFFSET = 0     #_______________________________________
 
 
 def on_stop():
@@ -128,20 +130,20 @@ print("[INFO] Скрипт запущен. Нажмите  для настрой
 
 
 # --- ФУНКЦИИ ДЕЙСТВИЙ ---
-def add_jitter(x, y, max_offset=15):
+def add_jitter(x, y, max_offset=10):
     return x + random.randint(-max_offset, max_offset), y + random.randint(-max_offset, max_offset)
 
 
 def human_move_click(x, y, *,
-                     base_duration=0.12,
+                     base_duration=0.15,
                      duration_variance=0.04,
-                     pause_base=2.5,
+                     pause_base=0.9,
                      pause_variance=0.8,
                      button='left',
                      clicks=1,
                      micro_pause_range=(0.15, 0.5),
                      jitter_enabled=True,
-                     max_jitter=15):
+                     max_jitter=10):
     if jitter_enabled:
         x, y = add_jitter(x, y, max_jitter)
 
