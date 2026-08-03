@@ -13,19 +13,19 @@ stop_requested = False
 # Размеры окна BlueStacks (для проверки границ)
 # Если окно может менять размер — лучше не полагаться на это жёстко, но для валидации полезно
 
-BS_WIDTH = 787      # Левый--Нижний край окна BlueStacks на экране
+BS_WIDTH = 787      # Левый--Нижний угол окна BlueStacks на экране
 BS_HEIGHT = 659     #_____________________________________
-BS_X_OFFSET = 1919  # Правый--Верхний край окна BlueStacks на экране
+BS_X_OFFSET = 1919  # Правый--Верхний угол окна BlueStacks на экране
 BS_Y_OFFSET = 0     #_______________________________________
 
 
 def on_stop():
     global stop_requested
     stop_requested = True
-    print("\n[STOP] Получен сигнал остановки (Ctrl+S).")
+    print("\n[STOP] Получен сигнал остановки (Ctrl+C).")
 
 
-keyboard.add_hotkey('ctrl+s', on_stop)
+keyboard.add_hotkey('ctrl+c', on_stop)
 
 
 def check_failsafe_pos():
@@ -126,7 +126,7 @@ def setup_mode():
 
 # Хоткей для настройки
 keyboard.add_hotkey('Ctrl+Alt+q', setup_mode)
-print("[INFO] Скрипт запущен. Нажмите  для настройки Ctrl+Alt+q. Ctrl+S для выхода.")
+print("[INFO] Скрипт запущен. Нажмите  для настройки Ctrl+Alt+q. Ctrl+C для выхода.")
 
 
 # --- ФУНКЦИИ ДЕЙСТВИЙ ---
@@ -137,11 +137,11 @@ def add_jitter(x, y, max_offset=10):
 def human_move_click(x, y, *,
                      base_duration=0.15,
                      duration_variance=0.04,
-                     pause_base=0.9,
+                     pause_base=1.8,
                      pause_variance=0.8,
                      button='left',
                      clicks=1,
-                     micro_pause_range=(0.15, 0.5),
+                     micro_pause_range=(0.25, 0.45),
                      jitter_enabled=True,
                      max_jitter=10):
     if jitter_enabled:
@@ -569,7 +569,7 @@ finally:
 #                      pause_variance=0.8,           # разброс паузы
 #                      button='left',                # кнопка мыши (по умолчанию левая)
 #                      clicks=1,                     # количество кликов
-#                      micro_pause_range=(0.15, 0.35), # короткая пауза перед кликом (микро-задержка)
+#                      micro_pause_range=(0.2, 0.45), # короткая пауза перед кликом (микро-задержка)
 #                      jitter_enabled=True,          # включать ли джиттер (случайное смещение)
 #                      max_jitter=5                  # максимальное смещение в пикселях
 #                      ):
