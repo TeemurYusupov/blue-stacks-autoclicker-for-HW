@@ -3,12 +3,12 @@ import keyboard
 import random
 import time
 import pyperclip  # pip install pyperclip
+import sys  # Нужен для sys.stdout выше
 
 # --- НАСТРОЙКИ ---
 pyautogui.FAILSAFE = True  # Стоп, если курсор в (0,0)
 pyautogui.PAUSE = 0.1  # Пауза после каждого действия
 stop_requested = False
-
 
 # Размеры окна BlueStacks (для проверки границ)
 # Если окно может менять размер — лучше не полагаться на это жёстко, но для валидации полезно
@@ -18,15 +18,12 @@ BS_HEIGHT = 659     #_____________________________________
 BS_X_OFFSET = 1919  # Правый--Верхний угол окна BlueStacks на экране
 BS_Y_OFFSET = 0     #_______________________________________
 
-
 def on_stop():
     global stop_requested
     stop_requested = True
     print("\n[STOP] Получен сигнал остановки (Ctrl+C).")
 
-
-keyboard.add_hotkey('ctrl+c', on_stop)
-
+# keyboard.add_hotkey('ctrl+c', on_stop)
 
 def check_failsafe_pos():
     try:
@@ -38,7 +35,6 @@ def check_failsafe_pos():
     except Exception as e:
         print(f"[ERROR] Не удалось получить позицию курсора: {e}")
         return True
-
 
 def pick_coord_once():
     """Ждёт Enter и возвращает координаты. С диагностикой в реальном времени."""
@@ -75,10 +71,6 @@ def pick_coord_once():
     except Exception as e:
         print(f"[ERROR] Ошибка при чтении координат: {e}")
         return None
-
-
-import sys  # Нужен для sys.stdout выше
-
 
 def setup_mode():
     print("\n=== РЕЖИМ НАСТРОЙКИ (Ctrl+Alt+q) ===")
@@ -123,27 +115,27 @@ def setup_mode():
     else:
         print("Ничего не добавлено.")
 
-
 # Хоткей для настройки
 keyboard.add_hotkey('Ctrl+Alt+q', setup_mode)
 print("[INFO] Скрипт запущен. Нажмите  для настройки Ctrl+Alt+q. Ctrl+C для выхода.")
 
-
 # --- ФУНКЦИИ ДЕЙСТВИЙ ---
-def add_jitter(x, y, max_offset=10):
+def add_jitter(x, y, max_offset=5):
     return x + random.randint(-max_offset, max_offset), y + random.randint(-max_offset, max_offset)
 
-
-def human_move_click(x, y, *,
+def human_move_click(
+                     x, y,
+                     *,
                      base_duration=0.15,
                      duration_variance=0.04,
-                     pause_base=1.8,
+                     pause_base=2.2,
                      pause_variance=0.8,
                      button='left',
-                     clicks=1,
+                     clicks=2,
                      micro_pause_range=(0.25, 0.45),
                      jitter_enabled=True,
-                     max_jitter=10):
+                     max_jitter=5
+                     ):
     if jitter_enabled:
         x, y = add_jitter(x, y, max_jitter)
 
@@ -164,13 +156,11 @@ def human_move_click(x, y, *,
         time.sleep(min(step, total_pause - elapsed))
         elapsed += step
 
-
 def click_button(name, **kwargs):
     if name not in buttons:
         raise ValueError(f"Кнопка '{name}' не найдена. Доступные: {list(buttons.keys())}")
     x, y = buttons[name]
     human_move_click(x, y, **kwargs)
-
 
 buttons = {
     "vhod_v_gi": (1144, 595),
